@@ -1,1 +1,0 @@
-- ## [CENG 408 Presentation](https://docs.google.com/presentation/d/1gJ3fMlA9JIT7qWWbYphauD8j1ELKCKWg0Xly5eu7_Oo/edit?usp=sharing)

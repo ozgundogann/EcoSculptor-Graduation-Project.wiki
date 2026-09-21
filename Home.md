@@ -1,50 +1,47 @@
-# ceng-407-408-2023-2024-EcoSculptor
 # EcoSculptor
-# Advisor
-[Dr. Abdül Kadir GÖRÜR](https://github.com/abdulkadirgorur)
-# Team Members
-- [Doğa Melis ERKE 201911026](https://github.com/dogaerke)
-- [Özgün DOĞAN 201911024](https://github.com/ozgundogann)
-- [Emre ERİŞEN 202011069](https://github.com/Emrerisen)
-- [Ege ÖZÇELİK 201911049](https://github.com/EgeOzcelikk)
 
-# Project Description
+**A god-view ecosystem simulation in which reinforcement-learning animals react to the terrain the player builds.**
 
-This project is an ecosystem simulation game which includes machine learning. A single player starts the game with a divine perspective. Within this ecosystem, several species coexist, ranging from the graceful prey to the cunning predators, each with its unique behaviors, traits, and roles. The game introduces the element of artificial intelligence, where multiple educated  AIs imitate the actions of real animals in the wild. These intelligent AIs respond to the changing environment, showing natural instincts, hunting strategies, and survival techniques. For example, the deers will inhabit the areas near water sources where there will be many kinds of food sources, the herd of deers will attract the wolves which will try to hunt them. Naturally, the deers will exhibit the most common survival behavior of fleeing to survive. The player must not only face the unpredictable nature of these AI-driven creatures but also anticipate their actions to preserve the ecosystem's stability. The player can do this by using his various abilities to alter the environment.
+▶ [Watch the gameplay video](https://youtu.be/ViMa-MOm5ZM)
 
-For instance,
+## Abstract
 
-- If the wolves overhunt and significantly reduce the deer population, the player must help them to keep the ecosystem stable by either increasing the deers' food source or by changing their habitat terrain to keep them away from the wolves.
+EcoSculptor is a single-player simulation game built in Unity. The player reshapes a hex-tile world (rivers, grass, sand, dirt, stone) and, through the terrain, decides which animals can live there. The animals are not scripted. Three food-chain roles (prey, hunter, alpha hunter) are controlled by neural-network policies trained with Proximal Policy Optimization in the Unity ML-Agents Toolkit. Each policy senses the world through a 3D ray-perception sensor and its own position, and acts through two continuous controls (turn and move). The three policies are trained together in one arena with a shared episode structure. This wiki documents the game design, the learning problem, the training setup and its results, and what remains unfinished.
 
-- There will be a point system where certain acts done by the AIs give the player spendable points. The player should manage these points by spending them carefully to keep the balance of the ecosystem. Some of the things the player can do with these points are; placing food sources and many kinds of animals, spawning creatures that will hunt certain species to stabilize the population, causing natural disasters or miracles to change the world etc.
+The project was developed as a two-year graduation project (CENG 407/408, Çankaya University, 2023–2024).
 
-The game will end if one or more species disappear.
+## Key facts
 
-# Project Documents
-- ## Project Workplan
-![image](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/assets/66387809/aa615f28-e985-43ec-93ac-455f5bfcd34d)
+| | |
+|---|---|
+| Engine | Unity 2021.3.16f1, URP |
+| Learning | Unity ML-Agents 2.0.1 (Unity) and 0.30.0 (Python), PPO |
+| Policies | 3: `Preyanimal`, `Hunteranimal`, `Alphahunteranimal` |
+| Species | 5 (deer, horse, wolf, tiger, bear) sharing the 3 policies |
+| Deployed policy inputs | 208 / 167 / 208 (ray perception + 3-float position) |
+| Actions | 2 continuous (turn, forward) |
+| Deployed models | `Assets/Trainings/4.0` |
+| Logged full training run | `Final_1.3`, 2 M steps per behavior |
 
+## Where to start
 
-- ## [Literature Review](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/wiki/Literature-Review)
+| If you want to… | Read |
+|---|---|
+| Understand the game | [Gameplay and Ecosystem Design](Gameplay-and-Ecosystem-Design) |
+| See how the code is organised | [System Architecture](System-Architecture) |
+| Understand what the agents see, do and are rewarded for | [Agents and Environment](Agents-and-Environment) |
+| See how they were trained | [Training](Training) |
+| See how well training went | [Results](Results) |
+| Know what is missing or unverified | [Limitations and Future Work](Limitations-and-Future-Work) |
+| Run the game or retrain | [Getting Started](Getting-Started) |
+| Find the team and credits | [Team and Credits](Team-and-Credits) |
+| Read the original course documents | [Archive](Archive) |
 
-- ## [Software Requirements Specification (SRS) Document](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/wiki/Software-Requirements-Specification-Document)
+## Summary of findings
 
-- ## [Game Design Document (GDD)](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/wiki/Game-Design-Document)
+- The **prey** policy learned a clear improvement (mean return from about −7 to about +10 over 2 M steps).
+- The **alpha hunter** improved early and then plateaued near +3.
+- The **wolf/tiger** policy showed no clear improvement in the logged run.
+- The training logs of the *deployed* models were not preserved, so the reported curves come from the last complete logged run, which used a smaller sensor and a shallower network.
 
-- ## [Project Web Page](https://ozgundogan2000.wixsite.com/ecosculptor)
-
-- ## [Project Report PDF](https://drive.google.com/file/d/14kLW3BM6FG9R_-VtGyh9rs8_p7TAa7U0/view?usp=sharing)
-
-- ## [Test Plan Document](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/wiki/Test-Plan-Document)
-
-- ## [User Manual](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/wiki/User-Manual)
-
-- ## [Test Results](https://github.com/CankayaUniversity/ceng-407-408-2023-2024-EcoSculptor/wiki/Test-Results)
-
-- ## [CENG 408 Project Report PDF](https://drive.google.com/file/d/1vmhWE1PIKqkHUMbkLg2V3F2hV7wpgzvG/view?usp=sharing)
-
-- ## [CENG 408 Poster PDF](https://drive.google.com/file/d/1-tJoPu29nWvhPoFJrHw3R0iqjtTinQ8T/view?usp=sharing)
-
-- ## [CENG 408 Demo Video Link](https://www.youtube.com/watch?v=ViMa-MOm5ZM&ab_channel=%C3%96zg%C3%BCnDo%C4%9Fan)
-
-- ## [CEN 408 Presentation](https://docs.google.com/presentation/d/1gJ3fMlA9JIT7qWWbYphauD8j1ELKCKWg0Xly5eu7_Oo/edit?usp=sharing)
+Details and caveats are on [Results](Results) and [Limitations and Future Work](Limitations-and-Future-Work).
