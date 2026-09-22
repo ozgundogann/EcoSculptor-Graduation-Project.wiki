@@ -8,7 +8,7 @@
 
 EcoSculptor is a single-player simulation game built in Unity. The player reshapes a hex-tile world (rivers, grass, sand, dirt, stone) and, through the terrain, decides which animals can live there. The animals are not scripted. Three food-chain roles (prey, hunter, alpha hunter) are controlled by neural-network policies trained with Proximal Policy Optimization in the Unity ML-Agents Toolkit. Each policy senses the world through a 3D ray-perception sensor and its own position, and acts through two continuous controls (turn and move). The three policies are trained together in one arena with a shared episode structure. This wiki documents the game design, the learning problem, the training setup and its results, and what remains unfinished.
 
-The project was developed as a two-year graduation project (CENG 407/408, Çankaya University, 2023–2024).
+The project was developed as a two-semester graduation project (CENG 407/408, Çankaya University, 2023–2024).
 
 ## Key facts
 
